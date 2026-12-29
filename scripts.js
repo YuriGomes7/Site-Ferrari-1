@@ -1,4 +1,3 @@
-
 // =====================================================
 // INTRODUÇÃO
 // =====================================================
@@ -145,7 +144,7 @@ function updateSlider() {
     );
 
     items.forEach((item, index) => {
-        const video = item.querySelector('.car-video');
+        const video = item.querySelector('.car-video, .luce-video');
 
         if (!video) return;
 
@@ -201,16 +200,24 @@ if (prevButton) {
     prevButton.addEventListener('click', previousSlide);
 }
 
+// CONTROLE DO ÁUDIO DOS VÍDEOS DO SLIDER
 items.forEach((item) => {
-    const video = item.querySelector('.car-video');
+    const video = item.querySelector('.car-video, .luce-video');
 
-    if (video && video.dataset.audio === 'true') {
-        video.addEventListener('click', () => {
-            if (item !== items[active]) return;
+    if (!video) return;
 
-            video.muted = !video.muted;
+    video.addEventListener('click', () => {
+        if (item !== items[active]) return;
+
+        video.muted = !video.muted;
+        video.volume = 1;
+
+        if (!video.paused) return;
+
+        video.play().catch((error) => {
+            console.warn('Não foi possível reproduzir o vídeo:', error);
         });
-    }
+    });
 });
 
 const luceVideo = document.querySelector('.luce-video');
@@ -829,7 +836,6 @@ if (reviewsTotalElement) {
 renderReviews();
 
 
-// =====================================================
 // MEMORIAL FERRARI — CONTROLE DA MÚSICA
 // =====================================================
 
