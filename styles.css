@@ -3809,3 +3809,27 @@ body.contact-open {
         animation: none !important;
     }
 }
+/* CORREÇÃO DAS SETAS DO CARROSSEL HOME */
+#prev,
+#next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+}
+
+#prev::before {
+    content: "‹";
+    font-family: Arial, sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+#next::before {
+    content: "›";
+    font-family: Arial, sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    color: #ffffff;
+}
