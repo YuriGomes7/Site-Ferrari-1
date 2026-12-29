@@ -882,12 +882,76 @@ renderReviews();
 
 
 // =====================================================
-// MEMORIAL FERRARI
+// MEMORIAL FERRARI — MÚSICA DE FUNDO
 // =====================================================
 
 const tributesPage = document.getElementById('tributes-page');
 const openTributesButton = document.getElementById('open-tributes');
 const closeTributesButton = document.getElementById('close-tributes');
+
+// Arquivo musica-homenagem.mp3 na mesma pasta do index.html
+const tributeMusic = new Audio('./musica-homenagem.mp3');
+
+tributeMusic.loop = true;
+tributeMusic.volume = 0.25;
+tributeMusic.preload = 'auto';
+
+// Cria o botão de controle da música
+const musicButton = document.createElement('button');
+
+musicButton.type = 'button';
+musicButton.className = 'tribute-music-button';
+musicButton.textContent = '♫ Ativar música';
+musicButton.setAttribute('aria-label', 'Ativar música da homenagem');
+
+if (tributesPage) {
+    tributesPage.appendChild(musicButton);
+}
+
+function updateMusicButton() {
+    const playing = !tributeMusic.paused;
+
+    musicButton.textContent = playing
+        ? '♫ Pausar música'
+        : '♫ Ativar música';
+
+    musicButton.classList.toggle('is-playing', playing);
+
+    musicButton.setAttribute(
+        'aria-label',
+        playing
+            ? 'Pausar música da homenagem'
+            : 'Ativar música da homenagem'
+    );
+}
+
+function playTributeMusic() {
+    tributeMusic.play()
+        .then(() => {
+            updateMusicButton();
+        })
+        .catch((error) => {
+            console.warn('O navegador bloqueou a reprodução automática da música. Use o botão para ativá-la.', error);
+            updateMusicButton();
+        });
+}
+
+function stopTributeMusic() {
+    tributeMusic.pause();
+    tributeMusic.currentTime = 0;
+    updateMusicButton();
+}
+
+if (musicButton) {
+    musicButton.addEventListener('click', () => {
+        if (tributeMusic.paused) {
+            playTributeMusic();
+        } else {
+            tributeMusic.pause();
+            updateMusicButton();
+        }
+    });
+}
 
 function openTributes() {
     if (!tributesPage) return;
@@ -903,6 +967,8 @@ function openTributes() {
     }
 
     tributesPage.scrollTop = 0;
+
+    playTributeMusic();
 }
 
 function closeTributes() {
@@ -911,6 +977,8 @@ function closeTributes() {
     tributesPage.classList.remove('open');
     tributesPage.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('tributes-open');
+
+    stopTributeMusic();
 }
 
 if (openTributesButton) {
