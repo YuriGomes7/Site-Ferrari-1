@@ -15,6 +15,34 @@
     <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
     <title>Yuri Gomes | Experiência Automotiva</title>
+
+    <!-- Estilo isolado das setas do carrossel -->
+    <style>
+        .arrows button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrows button .arrow-icon {
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-top: 2px solid #fff;
+            border-right: 2px solid #fff;
+            flex-shrink: 0;
+        }
+
+        .arrows button .arrow-left {
+            transform: rotate(-135deg);
+            margin-left: 5px;
+        }
+
+        .arrows button .arrow-right {
+            transform: rotate(45deg);
+            margin-right: 5px;
+        }
+    </style>
 </head>
 
 <body>
@@ -259,8 +287,13 @@
             </div>
 
             <div class="arrows">
-                <button id="prev" aria-label="Slide anterior"><img src="./arrow.svg" alt=""></button>
-                <button id="next" aria-label="Próximo slide"><img src="./arrow.svg" alt=""></button>
+                <button id="prev" type="button" aria-label="Slide anterior">
+                    <span class="arrow-icon arrow-left" aria-hidden="true"></span>
+                </button>
+
+                <button id="next" type="button" aria-label="Próximo slide">
+                    <span class="arrow-icon arrow-right" aria-hidden="true"></span>
+                </button>
             </div>
 
             <div class="indicators">
