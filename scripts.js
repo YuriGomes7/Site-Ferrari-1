@@ -599,84 +599,32 @@ let activeReviewFilter = 'all';
 const reviewFilterButtons = document.querySelectorAll('.review-filter-button');
 
 const reviewNames = [
-    'Gabriel Martins',
-    'Lucas Ferreira',
-    'Rafael Oliveira',
-    'Matheus Costa',
-    'Bruno Almeida',
-    'Felipe Rodrigues',
-    'Gustavo Santos',
-    'Leonardo Carvalho',
-    'Pedro Henrique Lima',
-    'Vinicius Moreira',
-    'André Ribeiro',
-    'Thiago Nascimento',
-    'Eduardo Gomes',
-    'Daniel Barbosa',
-    'Rodrigo Cardoso',
-    'Marcelo Teixeira',
-    'Fernando Mendes',
-    'Caio Araújo',
-    'Igor Monteiro',
-    'Samuel Correia',
-    'João Pedro Silva',
-    'Arthur Fernandes',
-    'Enzo Martins',
-    'Davi Pereira',
-    'Henrique Castro',
-    'Murilo Batista',
-    'Diego Vieira',
-    'Alexandre Lopes',
-    'Ricardo Dias',
-    'Vitor Hugo Rocha',
-    'Carlos Eduardo Melo',
-    'Renato Freitas',
-    'Guilherme Campos',
-    'Otávio Moreira',
-    'Luiz Felipe Barros',
-    'Antônio Ribeiro',
-    'César Augusto Pinto',
-    'Fábio Macedo',
-    'Roberto Cavalcante',
-    'Leandro Duarte',
-    'Mariana Souza',
-    'Camila Oliveira',
-    'Juliana Martins',
-    'Beatriz Ferreira',
-    'Larissa Costa',
-    'Isabela Almeida',
-    'Amanda Rodrigues',
-    'Carolina Santos',
-    'Fernanda Carvalho',
-    'Gabriela Lima',
-    'Letícia Moreira',
-    'Bruna Ribeiro',
-    'Natália Gomes',
-    'Aline Barbosa',
-    'Priscila Cardoso',
-    'Vanessa Teixeira',
-    'Mariana Mendes',
-    'Júlia Araújo',
-    'Bianca Monteiro',
-    'Sofia Correia',
-    'Ana Clara Silva',
-    'Luana Fernandes',
-    'Manuela Pereira',
-    'Clara Castro',
-    'Isadora Batista',
-    'Vitória Vieira',
-    'Débora Lopes',
-    'Renata Dias',
-    'Patrícia Rocha',
-    'Elisa Melo',
-    'Michele Freitas',
-    'Tatiane Campos',
-    'Nicole Barros',
-    'Alice Pinto',
-    'Cecília Macedo',
-    'Laura Cavalcante',
-    'Eduarda Duarte',
-    'Melissa Nascimento',
+    'Gabriel Martins', 'Lucas Ferreira', 'Rafael Oliveira',
+    'Matheus Costa', 'Bruno Almeida', 'Felipe Rodrigues',
+    'Gustavo Santos', 'Leonardo Carvalho', 'Pedro Henrique Lima',
+    'Vinicius Moreira', 'André Ribeiro', 'Thiago Nascimento',
+    'Eduardo Gomes', 'Daniel Barbosa', 'Rodrigo Cardoso',
+    'Marcelo Teixeira', 'Fernando Mendes', 'Caio Araújo',
+    'Igor Monteiro', 'Samuel Correia', 'João Pedro Silva',
+    'Arthur Fernandes', 'Enzo Martins', 'Davi Pereira',
+    'Henrique Castro', 'Murilo Batista', 'Diego Vieira',
+    'Alexandre Lopes', 'Ricardo Dias', 'Vitor Hugo Rocha',
+    'Carlos Eduardo Melo', 'Renato Freitas', 'Guilherme Campos',
+    'Otávio Moreira', 'Luiz Felipe Barros', 'Antônio Ribeiro',
+    'César Augusto Pinto', 'Fábio Macedo', 'Roberto Cavalcante',
+    'Leandro Duarte', 'Mariana Souza', 'Camila Oliveira',
+    'Juliana Martins', 'Beatriz Ferreira', 'Larissa Costa',
+    'Isabela Almeida', 'Amanda Rodrigues', 'Carolina Santos',
+    'Fernanda Carvalho', 'Gabriela Lima', 'Letícia Moreira',
+    'Bruna Ribeiro', 'Natália Gomes', 'Aline Barbosa',
+    'Priscila Cardoso', 'Vanessa Teixeira', 'Mariana Mendes',
+    'Júlia Araújo', 'Bianca Monteiro', 'Sofia Correia',
+    'Ana Clara Silva', 'Luana Fernandes', 'Manuela Pereira',
+    'Clara Castro', 'Isadora Batista', 'Vitória Vieira',
+    'Débora Lopes', 'Renata Dias', 'Patrícia Rocha',
+    'Elisa Melo', 'Michele Freitas', 'Tatiane Campos',
+    'Nicole Barros', 'Alice Pinto', 'Cecília Macedo',
+    'Laura Cavalcante', 'Eduarda Duarte', 'Melissa Nascimento',
     'Rebeca Castro'
 ];
 
@@ -882,26 +830,27 @@ renderReviews();
 
 
 // =====================================================
-// MEMORIAL FERRARI — MÚSICA DE FUNDO
+// MEMORIAL FERRARI — CONTROLE DA MÚSICA
 // =====================================================
 
 const tributesPage = document.getElementById('tributes-page');
 const openTributesButton = document.getElementById('open-tributes');
 const closeTributesButton = document.getElementById('close-tributes');
 
-// Arquivo musica-homenagem.mp3 na mesma pasta do index.html
-const tributeMusic = new Audio('./musica-homenagem.mp3');
+// Endereço direto do arquivo publicado no GitHub Pages
+const tributeMusic = new Audio(
+    'https://yurigomes7.github.io/Site-Ferrari-1/musica-homenagem.mp3'
+);
 
 tributeMusic.loop = true;
-tributeMusic.volume = 0.25;
+tributeMusic.volume = 0.35;
 tributeMusic.preload = 'auto';
 
-// Cria o botão de controle da música
 const musicButton = document.createElement('button');
 
 musicButton.type = 'button';
 musicButton.className = 'tribute-music-button';
-musicButton.textContent = '♫ Ativar música';
+musicButton.textContent = '♫ ATIVAR MÚSICA';
 musicButton.setAttribute('aria-label', 'Ativar música da homenagem');
 
 if (tributesPage) {
@@ -912,45 +861,45 @@ function updateMusicButton() {
     const playing = !tributeMusic.paused;
 
     musicButton.textContent = playing
-        ? '♫ Pausar música'
-        : '♫ Ativar música';
+        ? '♫ PAUSAR MÚSICA'
+        : '♫ ATIVAR MÚSICA';
 
     musicButton.classList.toggle('is-playing', playing);
 
     musicButton.setAttribute(
         'aria-label',
-        playing
-            ? 'Pausar música da homenagem'
-            : 'Ativar música da homenagem'
+        playing ? 'Pausar música da homenagem' : 'Ativar música da homenagem'
     );
 }
 
-function playTributeMusic() {
-    tributeMusic.play()
-        .then(() => {
+// A reprodução começa somente quando o visitante clica no botão
+if (musicButton) {
+    musicButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (tributeMusic.paused) {
+            // play() é chamado diretamente no clique do visitante
+            tributeMusic.play()
+                .then(() => {
+                    updateMusicButton();
+                })
+                .catch((error) => {
+                    console.error('Não foi possível iniciar a música:', error);
+                    musicButton.textContent = 'ERRO AO TOCAR — TENTE NOVAMENTE';
+                    updateMusicButton();
+                });
+        } else {
+            tributeMusic.pause();
             updateMusicButton();
-        })
-        .catch((error) => {
-            console.warn('O navegador bloqueou a reprodução automática da música. Use o botão para ativá-la.', error);
-            updateMusicButton();
-        });
+        }
+    });
 }
 
 function stopTributeMusic() {
     tributeMusic.pause();
     tributeMusic.currentTime = 0;
     updateMusicButton();
-}
-
-if (musicButton) {
-    musicButton.addEventListener('click', () => {
-        if (tributeMusic.paused) {
-            playTributeMusic();
-        } else {
-            tributeMusic.pause();
-            updateMusicButton();
-        }
-    });
 }
 
 function openTributes() {
@@ -968,7 +917,7 @@ function openTributes() {
 
     tributesPage.scrollTop = 0;
 
-    playTributeMusic();
+    // Não inicia automaticamente: o visitante ativa pelo botão.
 }
 
 function closeTributes() {
