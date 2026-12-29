@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="Uma experiência visual dedicada à Ferrari e à paixão por carros extraordinários.">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <title>Yuri Gomes | Experiência Automotiva</title>
+</head>
+
+<body>
+
+    <div class="intro" id="intro">
+        <video id="intro-video" autoplay muted loop playsinline preload="auto">
+            <source src="./Imagem/Encontre%20o%20carro%20que%20define%20voce.mp4" type="video/mp4">
+        </video>
+        <div class="intro-overlay"></div>
+        <div class="intro-content">
+            <span>YURI GOMES</span>
+            <h1>Encontre o carro que define você</h1>
+            <div class="intro-line"></div>
+        </div>
+        <button class="skip-intro" id="skip-intro">Pular introdução</button>
+    </div>
+
+    <header>
+        <img src="./Imagem/logo.png" alt="Yuri Gomes">
+
+        <nav>
+            <ul>
+                <li>Home</li>
+
+                <li class="menu-carros">
+                    <details id="cars-details">
+                        <summary>Carros</summary>
+
+                        <div class="cars-menu-panel">
+                            <div class="cars-menu-header">
+                                <div>
+                                    <span>YURI GOMES</span>
+                                    <h2>Veículos disponíveis</h2>
+                                </div>
+                                <button type="button" onclick="this.closest('details').open = false">Fechar ×</button>
+                            </div>
+
+                            <div class="cars-menu-grid">
+
+                                <article class="cars-menu-card">
+                                    <div class="cars-menu-gallery">
+                                        <img class="cars-menu-main-image" src="./Imagem/Ferrari%20F8%20Tributo%20carro.png" alt="Ferrari F8 Tributo 2022">
+
+                                        <div class="cars-menu-thumbnails">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20carro.png" alt="Ferrari F8 Tributo vista principal">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20farol.png" alt="Detalhe do farol da Ferrari F8 Tributo">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20painel%202.png" alt="Painel da Ferrari F8 Tributo">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20painel.jpg" alt="Interior da Ferrari F8 Tributo">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20painel.png" alt="Detalhes do painel da Ferrari F8 Tributo">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20pneu.png" alt="Roda da Ferrari F8 Tributo">
+                                            <img src="./Imagem/Ferrari%20F8%20Tributo%20porta.png" alt="Porta da Ferrari F8 Tributo">
+                                        </div>
+                                    </div>
+
+                                    <div class="cars-menu-info">
+                                        <span>FERRARI | 2022</span>
+                                        <h3>F8 Tributo</h3>
+                                        <p class="cars-menu-price">R$ 3.893.192,00</p>
+
+                                        <div class="cars-menu-specs">
+                                            <p>Motor: V8 3.9 biturbo</p>
+                                            <p>Potência: 720 cv</p>
+                                            <p>Tração: Traseira</p>
+                                            <p>Câmbio: Automático de dupla embreagem</p>
+                                            <p>0 a 100 km/h: aproximadamente 2,9 segundos</p>
+                                            <p>Código FIPE: 031047-6</p>
+                                        </div>
+
+                                        <button class="vehicle-details-button" type="button" data-open-car="f8">Ver detalhes</button>
+                                        <a href="https://wa.me/5511964232597?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Ferrari%20F8%20Tributo." target="_blank" rel="noopener noreferrer">Tenho interesse</a>
+                                    </div>
+                                </article>
+
+                                <article class="cars-menu-card">
+                                    <img src="./Imagem/Ferrari%20296%20GTB%20Carro.jpg" alt="Ferrari 296 GTB">
+
+                                    <div class="cars-menu-info">
+                                        <span>FERRARI | 2024</span>
+                                        <h3>296 GTB</h3>
+                                        <p class="cars-menu-price">R$ 3.123.293,00</p>
+
+                                        <div class="cars-menu-specs">
+                                            <p>Motor: V6 3.0 híbrido biturbo</p>
+                                            <p>Potência combinada: 830 cv</p>
+                                            <p>Tração: Traseira</p>
+                                            <p>0 a 100 km/h: 2,9 segundos</p>
+                                            <p>Código FIPE: 031054-9</p>
+                                        </div>
+
+                                        <button class="vehicle-details-button" type="button" data-open-car="296">Ver detalhes</button>
+                                        <a href="https://wa.me/5511964232597?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Ferrari%20296%20GTB." target="_blank" rel="noopener noreferrer">Tenho interesse</a>
+                                    </div>
+                                </article>
+
+                                <article class="cars-menu-card">
+                                    <img src="./Imagem/Ferrari%20Roma%20Spider%20carro%20fora.png" alt="Ferrari Roma Spider 2024">
+
+                                    <div class="cars-menu-info">
+                                        <span>FERRARI | 2024</span>
+                                        <h3>Roma Spider</h3>
+                                        <p class="cars-menu-price">R$ 3.385.300,00</p>
+
+                                        <div class="cars-menu-specs">
+                                            <p>Motor: V8 3.9 biturbo</p>
+                                            <p>Potência: 620 cv</p>
+                                            <p>Carroceria: Conversível</p>
+                                            <p>0 a 100 km/h: aproximadamente 3,4 segundos</p>
+                                            <p>Código FIPE: 031057-3</p>
+                                        </div>
+
+                                        <button class="vehicle-details-button" type="button" data-open-car="roma">Ver detalhes</button>
+                                        <a href="https://wa.me/5511964232597?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Ferrari%20Roma%20Spider." target="_blank" rel="noopener noreferrer">Tenho interesse</a>
+                                    </div>
+                                </article>
+
+                            </div>
+
+                            <p class="cars-menu-disclaimer">
+                                Valores de referência da Tabela FIPE — dezembro de 2026. O valor de negociação pode variar conforme estado de conservação, quilometragem e condições do veículo.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+
+                <li>
+                    <button class="nav-tribute-button" type="button" id="open-tributes">Homenagens</button>
+                </li>
+
+                <li>
+                    <button class="nav-contact-button" type="button" id="open-contact" aria-expanded="false">
+                        Fale Conosco
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <div class="list">
+
+                <div class="item video-slide active">
+                    <div class="car-img">
+                        <video class="car-video" autoplay muted loop playsinline preload="auto">
+                            <source src="./Imagem/simbolo%20ferrari.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="video-caption">
+                            <span>YURI GOMES</span>
+                            <h2>Venha ter uma sensação única</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item video-slide">
+                    <div class="car-img">
+                        <video class="car-video" autoplay muted loop playsinline preload="auto">
+                            <source src="./Imagem/banco%20do%20carro.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="video-caption">
+                            <span>YURI GOMES</span>
+                            <h2>Dê ao seu corpo o melhor conforto</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item video-slide">
+                    <div class="car-img">
+                        <video class="car-video luce-video" playsinline preload="auto" data-audio="true">
+                            <source src="./Imagem/video%20ferrari%20luce.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="video-caption technical-caption">
+                            <span>YURI GOMES | 2026</span>
+                            <h2>Ferrari Luce</h2>
+
+                            <div class="car-specs">
+                                <div><small>Motorização</small><strong>100% elétrica</strong></div>
+                                <div><small>Potência</small><strong>1.050 cv</strong></div>
+                                <div><small>Motores</small><strong>4 elétricos</strong></div>
+                                <div><small>0 a 100 km/h</small><strong>2,5 segundos</strong></div>
+                            </div>
+
+                            <p class="car-observation">Tração integral, resposta instantânea e tecnologia de última geração.</p>
+                            <span class="sound-hint">CLIQUE NO VÍDEO PARA ATIVAR O SOM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item photo-slide">
+                    <div class="car-img photo-gallery">
+                        <img class="photo-image active" src="./Imagem/Painel%20luce.webp" alt="Painel interno da Ferrari Luce">
+                        <img class="photo-image" src="./Imagem/multimidia%20luce.webp" alt="Central multimídia da Ferrari Luce">
+                        <img class="photo-image" src="./Imagem/nome%20luce.webp" alt="Detalhe do nome Ferrari Luce">
+                    </div>
+                </div>
+
+                <div class="item video-slide">
+                    <div class="car-img">
+                        <video class="car-video" autoplay muted loop playsinline preload="auto">
+                            <source src="./Imagem/Entrada%20Laferrari.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="video-caption technical-caption">
+                            <span>YURI GOMES | FERRARI</span>
+                            <h2>LaFerrari Vermelha</h2>
+
+                            <div class="car-specs">
+                                <div><small>Produção</small><strong>2013–2016</strong></div>
+                                <div><small>Motorização</small><strong>6.3 V12 híbrido</strong></div>
+                                <div><small>Cilindros</small><strong>12 em V</strong></div>
+                                <div><small>Potência combinada</small><strong>963 cv</strong></div>
+                                <div><small>Velocidade máxima</small><strong>Mais de 350 km/h</strong></div>
+                                <div><small>Valor FIPE</small><strong>Não disponível</strong></div>
+                            </div>
+
+                            <p class="car-observation">Série limitada a 499 unidades. Tecnologia híbrida HY-KERS e construção voltada à máxima performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item video-slide">
+                    <div class="car-img">
+                        <video class="car-video" autoplay muted loop playsinline preload="auto">
+                            <source src="./Imagem/LaFerrari%20vermelha.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="video-caption">
+                            <span>YURI GOMES | FERRARI</span>
+                            <h2>LaFerrari Vermelha</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item photo-slide">
+                    <div class="car-img photo-gallery">
+                        <img src="./Imagem/inteiro%20LaFerrari%20vermelha.jpg" class="photo-image laferrari-photo" alt="LaFerrari Vermelha em vista completa">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="arrows">
+                <button id="prev" aria-label="Slide anterior"><img src="./Imagem/arrow.svg" alt=""></button>
+                <button id="next" aria-label="Próximo slide"><img src="./Imagem/arrow.svg" alt=""></button>
+            </div>
+
+            <div class="indicators">
+                <div class="number">01</div>
+                <ul>
+                    <li class="active"></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <section class="reviews-section" id="avaliacoes">
+        <div class="reviews-container">
+
+            <div class="reviews-heading">
+                <span>EXPERIÊNCIA YURI GOMES</span>
+                <h2>O QUE NOSSOS CLIENTES <strong>DIZEM</strong></h2>
+                <p>Uma experiência automotiva que merece ser compartilhada.</p>
+            </div>
+
+            <div class="reviews-notice">
+                <span>AVALIAÇÕES DEMONSTRATIVAS</span>
+                <p>Os comentários e as notas apresentados nesta seção são exemplos ilustrativos para demonstração do layout. Não representam depoimentos ou avaliações reais de clientes.</p>
+            </div>
+
+            <div class="reviews-summary">
+                <div class="reviews-average">
+                    <strong id="reviews-average">4,7625</strong>
+                    <div class="reviews-stars">★★★★★</div>
+                    <span>Nota demonstrativa</span>
+                </div>
+
+                <div class="reviews-total">
+                    <strong id="reviews-total">80</strong>
+                    <span>avaliações de exemplo</span>
+                </div>
+
+                <div class="reviews-distribution">
+                    <div><span>5 estrelas</span><div class="review-bar"><i style="width: 90%"></i></div><strong>72</strong></div>
+                    <div><span>3 estrelas</span><div class="review-bar"><i style="width: 6.25%"></i></div><strong>5</strong></div>
+                    <div><span>2 estrelas</span><div class="review-bar"><i style="width: 3.75%"></i></div><strong>3</strong></div>
+                </div>
+            </div>
+
+            <div class="reviews-list-heading">
+                <div>
+                    <span>OPINIÕES ILUSTRATIVAS</span>
+                    <h3>A experiência em detalhes</h3>
+                </div>
+                <span id="reviews-page-info">Página 1 de 8</span>
+            </div>
+
+            <div class="reviews-filters">
+                <button type="button" class="review-filter-button active" data-filter="all" aria-pressed="true">Todas</button>
+                <button type="button" class="review-filter-button" data-filter="5" aria-pressed="false">5 estrelas</button>
+                <button type="button" class="review-filter-button" data-filter="3" aria-pressed="false">3 estrelas</button>
+                <button type="button" class="review-filter-button" data-filter="2" aria-pressed="false">2 estrelas</button>
+            </div>
+
+            <div class="reviews-list" id="reviews-list"></div>
+
+            <div class="reviews-pagination" id="reviews-pagination">
+                <button type="button" id="reviews-prev" aria-label="Página anterior">←</button>
+                <div id="reviews-page-buttons"></div>
+                <button type="button" id="reviews-next" aria-label="Próxima página">→</button>
+            </div>
+
+            <p class="reviews-footer">Conteúdo demonstrativo. As avaliações reais poderão ser inseridas futuramente.</p>
+
+        </div>
+    </section>
+
+    <!-- MEMORIAL DOS ÍDOLOS FERRARI -->
+    <section class="tributes-page" id="tributes-page" aria-hidden="true" aria-labelledby="tributes-title">
+
+        <video class="tributes-background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+            <source src="./Imagem/videoplayback%20(3).mp4" type="video/mp4">
+        </video>
+
+        <div class="tributes-video-overlay" aria-hidden="true"></div>
+
+        <div class="tributes-topbar">
+            <button type="button" id="close-tributes" class="tributes-back">← Voltar ao site</button>
+            <span>YURI GOMES <i></i> MEMORIAL FERRARI</span>
+        </div>
+
+        <div class="tributes-content">
+
+            <div class="tributes-heading">
+                <span class="tributes-eyebrow">SCUDERIA FERRARI · LENDAS ETERNAS</span>
+                <h1 id="tributes-title">ÍDOLOS <em>IMORTAIS</em></h1>
+                <p>Uma homenagem àqueles que transformaram velocidade, coragem e paixão em história.</p>
+            </div>
+
+            <!-- NIKI LAUDA -->
+            <article class="tribute-feature">
+                <div class="tribute-feature-image">
+                    <img src="./Imagem/Niki%20Lauda%20Homenagem.png" alt="Retrato de homenagem a Niki Lauda">
+                    <div class="tribute-image-vignette"></div>
+                    <span class="tribute-image-caption">1949 — 2019</span>
+                </div>
+
+                <div class="tribute-feature-copy">
+                    <span class="tribute-kicker">01 / A LENDA</span>
+                    <h2>NIKI<br><em>LAUDA</em></h2>
+                    <div class="tribute-rule"></div>
+                    <p class="tribute-quote">“A coragem não é a ausência do medo. É seguir em frente apesar dele.”</p>
+                    <p class="tribute-description">Tricampeão mundial, símbolo de determinação e um dos nomes eternos da história da Ferrari. Sua trajetória ficou marcada pela força para superar limites e pela paixão incomparável pelo automobilismo.</p>
+
+                    <div class="tribute-stats">
+                        <div><strong>3</strong><span>TÍTULOS MUNDIAIS</span></div>
+                        <div><strong>1975 · 1977</strong><span>CAMPEÃO COM A FERRARI</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- VÍDEO DE NIKI -->
+            <section class="tribute-moment" aria-label="Vídeo histórico de Niki Lauda">
+                <div class="tribute-moment-heading">
+                    <span>MEMÓRIA E LEGADO</span>
+                    <h3>NIKI LAUDA <em>PARA SEMPRE</em></h3>
+                    <p>Uma lembrança de uma das maiores lendas da Scuderia Ferrari.</p>
+                </div>
+
+                <div class="tribute-moment-video-frame">
+                    <video class="tribute-moment-video" id="niki-video" data-tail-seconds="60" autoplay muted playsinline preload="auto">
+                        <source src="./Imagem/video%20Niki%20lauda%20playback%20(5).mp4" type="video/mp4">
+                    </video>
+                </div>
+            </section>
+
+            <section class="tribute-gallery" aria-label="Momentos históricos de Niki Lauda">
+                <div class="tribute-gallery-heading">
+                    <span>ARQUIVO HISTÓRICO</span>
+                    <h3>UMA VIDA <em>INESQUECÍVEL</em></h3>
+                </div>
+
+                <div class="tribute-gallery-grid">
+                    <figure class="tribute-memory-card">
+                        <img src="./Imagem/Niki%20Lauda%20Acidente.png" alt="Niki Lauda e sua trajetória de superação">
+                        <figcaption>
+                            <span>SUPERAÇÃO</span>
+                            <strong>Uma coragem que jamais se apagou</strong>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="tribute-memory-card">
+                        <img src="./Imagem/Niki%20Lauda%20Levantando%20A%20Ta%C3%A7a.png" alt="Niki Lauda celebrando uma conquista">
+                        <figcaption>
+                            <span>A GLÓRIA DE 1977</span>
+                            <strong>O campeão no lugar mais alto</strong>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <footer class="tribute-footer">
+                <span>GRAZIE, NIKI.</span>
+                <p>Algumas lendas nunca deixam a pista.</p>
+                <small>EM MEMÓRIA DE NIKI LAUDA · 1949 — 2019</small>
+            </footer>
+
+            <!-- MICHAEL SCHUMACHER -->
+            <section class="schumacher-section" id="michael-schumacher">
+
+                <div class="schumacher-topline">
+                    <span>SCUDERIA FERRARI</span>
+                    <span>02 / LENDAS ETERNAS</span>
+                </div>
+
+                <div class="schumacher-heading">
+                    <span class="schumacher-eyebrow">SEVEN-TIME WORLD CHAMPION</span>
+                    <h2>MICHAEL <em>SCHUMACHER</em></h2>
+                    <p>Uma trajetória extraordinária. Uma história escrita em vermelho.</p>
+                </div>
+
+                <article class="schumacher-feature">
+                    <div class="schumacher-main-image">
+                        <img src="./Imagem/Schumache%20vis%C3%A3o.png" alt="Michael Schumacher, lenda da Ferrari" loading="lazy">
+                        <span class="schumacher-image-label">THE RED LEGEND</span>
+                    </div>
+
+                    <div class="schumacher-biography">
+                        <span class="schumacher-kicker">01 / O CAMPEÃO</span>
+                        <h3>MICHAEL<br><em>SCHUMACHER</em></h3>
+                        <div class="schumacher-divider"></div>
+
+                        <p>Michael Schumacher marcou para sempre a história da Fórmula 1. Com talento, disciplina e uma determinação extraordinária, tornou-se um dos maiores nomes do automobilismo mundial.</p>
+
+                        <p>Pela Ferrari, conquistou cinco títulos mundiais consecutivos, entre 2000 e 2004, conduzindo a Scuderia a uma das eras mais vitoriosas de sua história.</p>
+
+                        <div class="schumacher-numbers">
+                            <div><strong>7</strong><span>TÍTULOS MUNDIAIS NA CARREIRA</span></div>
+                            <div><strong>5</strong><span>TÍTULOS MUNDIAIS PELA FERRARI</span></div>
+                            <div><strong>2000–2004</strong><span>ERA DE OURO DA SCUDERIA</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VÍDEO DE SCHUMACHER -->
+                <section class="tribute-moment" aria-label="Vídeo histórico de Michael Schumacher">
+                    <div class="tribute-moment-heading">
+                        <span>O REI DA ERA VERMELHA</span>
+                        <h3>MICHAEL SCHUMACHER <em>THE RED LEGEND</em></h3>
+                        <p>Uma homenagem ao piloto que marcou uma era inesquecível na Ferrari.</p>
+                    </div>
+
+                    <div class="tribute-moment-video-frame">
+                        <video class="tribute-moment-video" id="schumacher-video" data-tail-seconds="60" autoplay muted playsinline preload="auto">
+                            <source src="./Imagem/video%20schumacher%20playback%20(4).mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </section>
+
+                <div class="schumacher-gallery-heading">
+                    <span>02 / ARQUIVO HISTÓRICO</span>
+                    <h3>CAPÍTULOS DE <em>UMA LENDA</em></h3>
+                    <p>Momentos que ajudaram a construir uma história inesquecível.</p>
+                </div>
+
+                <div class="schumacher-gallery">
+
+                    <figure class="schumacher-gallery-card schumacher-gallery-wide">
+                        <img src="./Imagem/Schumache%20Gran%20Premio%20de%20Italia%20de%202000.png" alt="Michael Schumacher no Grande Prêmio da Itália de 2000" loading="lazy">
+                        <figcaption><span>MONZA · 2000</span><strong>Uma temporada para a história</strong></figcaption>
+                    </figure>
+
+                    <figure class="schumacher-gallery-card">
+                        <img src="./Imagem/Schumache%20Dentro%20Do%20Carro.png" alt="Michael Schumacher dentro do carro da Ferrari" loading="lazy">
+                        <figcaption><span>PRECISÃO E VELOCIDADE</span><strong>No comando da máquina vermelha</strong></figcaption>
+                    </figure>
+
+                    <figure class="schumacher-gallery-card">
+                        <img src="./Imagem/Schumache%20Levantando%20Trof%C3%A9u.png" alt="Michael Schumacher levantando um troféu" loading="lazy">
+                        <figcaption><span>A GLÓRIA</span><strong>O sabor de uma conquista histórica</strong></figcaption>
+                    </figure>
+
+                    <figure class="schumacher-gallery-card">
+                        <img src="./Imagem/Schumache%20Primeiro%20Titulo.png" alt="Michael Schumacher celebrando seu primeiro título" loading="lazy">
+                        <figcaption><span>O PRIMEIRO TÍTULO</span><strong>O início de uma trajetória lendária</strong></figcaption>
+                    </figure>
+
+                    <figure class="schumacher-gallery-card">
+                        <img src="./Imagem/Schumache%20Troca%20De%20Pneu%20Gran%20Premio%20de%20Italia%20de%202000.png" alt="Equipe Ferrari trabalhando no carro de Schumacher" loading="lazy">
+                        <figcaption><span>TRABALHO EM EQUIPE</span><strong>Cada detalhe fazia parte da vitória</strong></figcaption>
+                    </figure>
+
+                </div>
+
+                <div class="schumacher-legend">
+                    <span class="legend-overline">SCUDERIA FERRARI · FOREVER REMEMBERED</span>
+                    <h2>THE RED LEGEND<span>.</span><br>FOREVER<span>.</span></h2>
+                    <div class="legend-line"></div>
+                    <p>MICHAEL SCHUMACHER · 7-TIME WORLD CHAMPION</p>
+                </div>
+
+            </section>
+        </div>
+    </section>
+
+    <!-- PÁGINA DOS VEÍCULOS -->
+    <section class="vehicle-page" id="vehicle-page" aria-hidden="true">
+
+        <div class="vehicle-detail-top">
+            <button type="button" id="close-vehicle-page"><span>←</span> Voltar aos veículos</button>
+            <span>YURI GOMES | EXPERIÊNCIA AUTOMOTIVA</span>
+        </div>
+
+        <div class="vehicle-detail-content" id="vehicle-detail-content"></div>
+    </section>
+
+    <div class="vehicle-lightbox" id="vehicle-lightbox" aria-hidden="true">
+        <button type="button" id="close-lightbox" aria-label="Fechar imagem">×</button>
+        <img id="lightbox-image" src="" alt="Imagem ampliada do veículo">
+    </div>
+
+    <!-- TELA FALE CONOSCO -->
+    <section class="contact-page" id="contact-page" aria-hidden="true" aria-labelledby="contact-title">
+
+        <div class="contact-shell">
+
+            <div class="contact-intro">
+                <span class="contact-eyebrow">YURI GOMES · EXPERIÊNCIA AUTOMOTIVA</span>
+
+                <h1 id="contact-title">
+                    VAMOS<br>CONVERSAR<span>.</span>
+                </h1>
+
+                <div class="contact-line"></div>
+
+                <p>
+                    Conte o que procura. Será um prazer ajudar você
+                    a encontrar seu próximo carro.
+                </p>
+
+                <div class="contact-whatsapp-note">
+                    <span class="contact-whatsapp-dot"></span>
+                    ATENDIMENTO DIRETO PELO WHATSAPP
+                </div>
+            </div>
+
+            <div class="contact-form-panel">
+
+                <div class="contact-form-heading">
+                    <span>FALE COM A NOSSA EQUIPE</span>
+                    <p>Preencha os campos e continue a conversa pelo WhatsApp.</p>
+                </div>
+
+                <form id="contact-form">
+
+                    <div class="contact-fields-row">
+
+                        <label>
+                            Nome
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="Seu nome"
+                                autocomplete="name"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Telefone
+                            <input
+                                type="tel"
+                                name="phone"
+                                placeholder="(11) 99999-9999"
+                                autocomplete="tel"
+                                required
+                            >
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Veículo de interesse
+
+                        <select name="vehicle" required>
+                            <option value="" disabled selected>Selecione um veículo</option>
+                            <option>Ferrari F8 Tributo</option>
+                            <option>Ferrari 296 GTB</option>
+                            <option>Ferrari Roma Spider</option>
+                            <option>Outro veículo</option>
+                            <option>Ainda estou avaliando</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Mensagem
+
+                        <textarea
+                            name="message"
+                            rows="5"
+                            placeholder="Escreva como podemos ajudar..."
+                            required
+                        ></textarea>
+                    </label>
+
+                    <button type="submit" class="contact-submit">
+                        ENVIAR PELO WHATSAPP
+                        <span>↗</span>
+                    </button>
+
+                    <button type="button" class="contact-back" id="close-contact">
+                        ← Voltar ao site
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="./scripts.js"></script>
+
+</body>
+</html>
