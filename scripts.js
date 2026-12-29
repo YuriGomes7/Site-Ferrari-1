@@ -1202,6 +1202,33 @@ if (contactForm) {
     });
 }
 
+items.forEach((item, index) => {
+    const video = item.querySelector('.car-video, .luce-video');
+
+    if (!video) return;
+
+    if (index === active) {
+        if (video.classList.contains('luce-video')) {
+            video.muted = false;
+            video.volume = 1;
+        } else {
+            video.muted = true;
+        }
+
+        video.play().catch((error) => {
+            console.warn('Não foi possível iniciar o vídeo:', error);
+        });
+
+    } else {
+        video.pause();
+        video.muted = true;
+
+        try {
+            video.currentTime = 0;
+        } catch (error) {}
+    }
+});
+
 
 // =====================================================
 // INICIALIZAÇÃO
