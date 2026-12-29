@@ -1,3 +1,4 @@
+
 // =====================================================
 // INTRODUÇÃO
 // =====================================================
@@ -143,27 +144,38 @@ function updateSlider() {
         colors[active] || '#7e2525'
     );
 
+    // CONTROLE AUTOMÁTICO DOS VÍDEOS
     items.forEach((item, index) => {
         const video = item.querySelector('.car-video, .luce-video');
 
         if (!video) return;
 
         if (index === active) {
-            video.muted = true;
 
-            if (video.dataset.audio === 'true') {
+            // FERRARI LUCE: TENTAR REPRODUZIR COM SOM
+            if (video.classList.contains('luce-video')) {
+                video.muted = false;
                 video.volume = 1;
+            } else {
+                // OUTROS VÍDEOS PERMANECEM SEM SOM
+                video.muted = true;
             }
 
-            video.play().catch(() => {});
+            video.play().catch((error) => {
+                console.warn(
+                    'O navegador bloqueou a reprodução automática do vídeo:',
+                    error
+                );
+            });
+
         } else {
+            // AO SAIR DO SLIDE, PAUSAR E SILENCIAR
             video.pause();
+            video.muted = true;
 
             try {
                 video.currentTime = 0;
             } catch (error) {}
-
-            video.muted = true;
         }
     });
 
@@ -200,7 +212,8 @@ if (prevButton) {
     prevButton.addEventListener('click', previousSlide);
 }
 
-// CONTROLE DO ÁUDIO DOS VÍDEOS DO SLIDER
+
+// CONTROLE MANUAL DE SEGURANÇA DO ÁUDIO DOS VÍDEOS
 items.forEach((item) => {
     const video = item.querySelector('.car-video, .luce-video');
 
@@ -836,14 +849,14 @@ if (reviewsTotalElement) {
 renderReviews();
 
 
-// MEMORIAL FERRARI — CONTROLE DA MÚSICA
+// =====================================================
+// MEMORIAL FERRARI — MÚSICA AUTOMÁTICA
 // =====================================================
 
 const tributesPage = document.getElementById('tributes-page');
 const openTributesButton = document.getElementById('open-tributes');
 const closeTributesButton = document.getElementById('close-tributes');
 
-// Endereço direto do arquivo publicado no GitHub Pages
 const tributeMusic = new Audio(
     'https://yurigomes7.github.io/Site-Ferrari-1/musica-homenagem.mp3'
 );
@@ -856,14 +869,16 @@ const musicButton = document.createElement('button');
 
 musicButton.type = 'button';
 musicButton.className = 'tribute-music-button';
-musicButton.textContent = '♫ ATIVAR MÚSICA';
-musicButton.setAttribute('aria-label', 'Ativar música da homenagem');
+musicButton.textContent = '♫ PAUSAR MÚSICA';
+musicButton.setAttribute('aria-label', 'Pausar música da homenagem');
 
 if (tributesPage) {
     tributesPage.appendChild(musicButton);
 }
 
 function updateMusicButton() {
+    if (!musicButton) return;
+
     const playing = !tributeMusic.paused;
 
     musicButton.textContent = playing
@@ -878,23 +893,37 @@ function updateMusicButton() {
     );
 }
 
-// A reprodução começa somente quando o visitante clica no botão
+// TENTAR INICIAR A MÚSICA AUTOMATICAMENTE
+function startTributeMusic() {
+    if (!tributesPage || !tributesPage.classList.contains('open')) return;
+
+    if (!tributeMusic.paused) {
+        updateMusicButton();
+        return;
+    }
+
+    tributeMusic.play()
+        .then(() => {
+            updateMusicButton();
+        })
+        .catch((error) => {
+            console.warn(
+                'O navegador bloqueou a reprodução automática da música:',
+                error
+            );
+
+            updateMusicButton();
+        });
+}
+
+// BOTÃO OPCIONAL PARA PAUSAR OU RETOMAR
 if (musicButton) {
     musicButton.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
 
         if (tributeMusic.paused) {
-            // play() é chamado diretamente no clique do visitante
-            tributeMusic.play()
-                .then(() => {
-                    updateMusicButton();
-                })
-                .catch((error) => {
-                    console.error('Não foi possível iniciar a música:', error);
-                    musicButton.textContent = 'ERRO AO TOCAR — TENTE NOVAMENTE';
-                    updateMusicButton();
-                });
+            startTributeMusic();
         } else {
             tributeMusic.pause();
             updateMusicButton();
@@ -923,7 +952,8 @@ function openTributes() {
 
     tributesPage.scrollTop = 0;
 
-    // Não inicia automaticamente: o visitante ativa pelo botão.
+    // COMEÇA A MÚSICA ASSIM QUE A HOMENAGEM ABRE
+    startTributeMusic();
 }
 
 function closeTributes() {
@@ -943,6 +973,44 @@ if (openTributesButton) {
 if (closeTributesButton) {
     closeTributesButton.addEventListener('click', closeTributes);
 }
+
+
+// =====================================================
+// LIBERAÇÃO DE ÁUDIO NA PRIMEIRA INTERAÇÃO
+// =====================================================
+
+// Se o navegador bloquear o som automático,
+// uma interação do visitante permite tentar novamente.
+
+function retryActiveAudio() {
+
+    // TENTAR NOVAMENTE A MÚSICA DO MEMORIAL
+    if (
+        tributesPage &&
+        tributesPage.classList.contains('open') &&
+        tributeMusic.paused
+    ) {
+        startTributeMusic();
+    }
+
+    // TENTAR NOVAMENTE O ÁUDIO DA LUCE
+    if (items[active]) {
+        const video = items[active].querySelector('.luce-video');
+
+        if (video && video.paused) {
+            video.muted = false;
+            video.volume = 1;
+
+            video.play().catch((error) => {
+                console.warn('Não foi possível liberar o áudio da Luce:', error);
+            });
+        }
+    }
+}
+
+document.addEventListener('pointerdown', retryActiveAudio, true);
+document.addEventListener('keydown', retryActiveAudio, true);
+document.addEventListener('touchstart', retryActiveAudio, true);
 
 
 // =====================================================
@@ -1202,36 +1270,9 @@ if (contactForm) {
     });
 }
 
-items.forEach((item, index) => {
-    const video = item.querySelector('.car-video, .luce-video');
-
-    if (!video) return;
-
-    if (index === active) {
-        if (video.classList.contains('luce-video')) {
-            video.muted = false;
-            video.volume = 1;
-        } else {
-            video.muted = true;
-        }
-
-        video.play().catch((error) => {
-            console.warn('Não foi possível iniciar o vídeo:', error);
-        });
-
-    } else {
-        video.pause();
-        video.muted = true;
-
-        try {
-            video.currentTime = 0;
-        } catch (error) {}
-    }
-});
-
 
 // =====================================================
-// INICIALIZAÇÃO
+// INICIALIZAÇÃO DO SITE
 // =====================================================
 
 updateSlider();
