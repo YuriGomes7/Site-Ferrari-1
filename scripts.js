@@ -1,7 +1,7 @@
 
- // =====================================================
- // INTRODUÇÃO
- // =====================================================
+// =====================================================
+// INTRODUÇÃO
+// =====================================================
 
 const intro = document.getElementById('intro');
 const introVideo = document.getElementById('intro-video');
@@ -11,7 +11,7 @@ const prevButton = document.getElementById('prev');
 const nextButton = document.getElementById('next');
 const container = document.querySelector('.container');
 
-const items = container ? container.querySelectorAll('.list .item') : [];
+const items = container ? Array.from(container.querySelectorAll('.list .item')) : [];
 const indicator = document.querySelector('.indicators');
 const dots = indicator ? indicator.querySelectorAll('ul li') : [];
 const number = indicator ? indicator.querySelector('.number') : null;
@@ -21,7 +21,7 @@ let photoInterval = null;
 
 let active = 0;
 const firstPosition = 0;
-const lastPosition = items.length - 1;
+const lastPosition = Math.max(0, items.length - 1);
 
 const colors = [
     '#7e2525',
@@ -48,7 +48,9 @@ function finishIntro() {
     document.body.classList.add('site-ready');
 
     setTimeout(() => {
-        intro.remove();
+        if (intro.isConnected) {
+            intro.remove();
+        }
     }, 1300);
 }
 
@@ -93,6 +95,7 @@ function showPhoto() {
 
 function startPhotoSlideshow() {
     clearInterval(photoInterval);
+    photoInterval = null;
 
     if (!items[active]) return;
 
@@ -116,12 +119,11 @@ function updateSlider() {
     if (!container || items.length === 0) return;
 
     clearInterval(photoInterval);
+    photoInterval = null;
 
-    const itemOld = container.querySelector('.list .item.active');
-
-    if (itemOld) {
-        itemOld.classList.remove('active');
-    }
+    items.forEach((item) => {
+        item.classList.remove('active');
+    });
 
     items[active].classList.add('active');
 
@@ -157,7 +159,11 @@ function updateSlider() {
             video.play().catch(() => {});
         } else {
             video.pause();
-            video.currentTime = 0;
+
+            try {
+                video.currentTime = 0;
+            } catch (error) {}
+
             video.muted = true;
         }
     });
@@ -245,7 +251,6 @@ document.querySelectorAll('.cars-menu-gallery').forEach((gallery) => {
 
 // =====================================================
 // DADOS DOS VEÍCULOS
-// CAMINHOS ATUALIZADOS PARA OS ARQUIVOS NA RAIZ
 // =====================================================
 
 const vehicles = {
@@ -358,6 +363,7 @@ function openVehicle(vehicleId) {
     currentVehicleImageIndex = 0;
 
     clearInterval(photoInterval);
+    photoInterval = null;
 
     vehicleContent.innerHTML = `
         <div class="vehicle-detail-heading">
@@ -469,6 +475,14 @@ function openVehicle(vehicleId) {
         thumbnail.addEventListener('click', () => {
             const index = Number(thumbnail.dataset.imageIndex);
 
+            if (
+                !Number.isInteger(index) ||
+                index < 0 ||
+                index >= currentVehicleImages.length
+            ) {
+                return;
+            }
+
             currentVehicleImageIndex = index;
             updateVehicleImage();
         });
@@ -486,19 +500,21 @@ function openVehicle(vehicleId) {
 function closeVehiclePage() {
     if (!vehiclePage || !vehicleContent) return;
 
-    const vehicleVideo = vehicleContent.querySelector('.vehicle-video video');
-
-    if (vehicleVideo) {
-        vehicleVideo.pause();
-    }
+    vehicleContent.querySelectorAll('video').forEach((video) => {
+        video.pause();
+    });
 
     vehiclePage.classList.remove('open');
     vehiclePage.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('vehicle-open');
+
+    if (lightbox && lightbox.classList.contains('open')) {
+        closeLightbox();
+    }
 }
 
 function openLightbox(imageSrc) {
-    if (!lightbox || !lightboxImage) return;
+    if (!lightbox || !lightboxImage || !imageSrc) return;
 
     lightboxImage.src = imageSrc;
     lightbox.classList.add('open');
@@ -519,7 +535,13 @@ function updateVehicleImage() {
     const mainImage = document.getElementById('vehicle-main-image');
     const thumbnails = vehicleContent.querySelectorAll('[data-image-index]');
 
-    if (!mainImage || currentVehicleImages.length === 0) return;
+    if (
+        !mainImage ||
+        currentVehicleImages.length === 0 ||
+        !currentVehicleImages[currentVehicleImageIndex]
+    ) {
+        return;
+    }
 
     mainImage.src = currentVehicleImages[currentVehicleImageIndex];
 
@@ -913,15 +935,19 @@ if (closeTributesButton) {
         let clipStart = 0;
         let configured = false;
         let seekingToStart = false;
+        let playbackRequested = false;
 
         const playVideo = () => {
+            if (!configured || seekingToStart || playbackRequested) return;
+
             video.muted = true;
+            playbackRequested = true;
 
             const playPromise = video.play();
 
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch(() => {
-                    // O navegador pode bloquear autoplay até uma interação.
+                    playbackRequested = false;
                 });
             }
         };
@@ -934,7 +960,13 @@ if (closeTributesButton) {
             clipStart = Math.max(0, video.duration - tailSeconds);
 
             seekingToStart = true;
-            video.currentTime = clipStart;
+
+            try {
+                video.currentTime = clipStart;
+            } catch (error) {
+                seekingToStart = false;
+                playVideo();
+            }
         };
 
         video.addEventListener('loadedmetadata', configureVideo);
@@ -945,7 +977,13 @@ if (closeTributesButton) {
 
             if (video.currentTime >= video.duration - 0.20) {
                 seekingToStart = true;
-                video.currentTime = clipStart;
+                playbackRequested = false;
+
+                try {
+                    video.currentTime = clipStart;
+                } catch (error) {
+                    seekingToStart = false;
+                }
             }
         });
 
@@ -960,16 +998,30 @@ if (closeTributesButton) {
             if (!configured) return;
 
             seekingToStart = true;
-            video.currentTime = clipStart;
+            playbackRequested = false;
+
+            try {
+                video.currentTime = clipStart;
+            } catch (error) {
+                seekingToStart = false;
+            }
         });
 
-        video.addEventListener('canplay', playVideo);
+        video.addEventListener('canplay', () => {
+            playVideo();
+        });
+
+        video.addEventListener('pause', () => {
+            playbackRequested = false;
+        });
 
         if (video.readyState >= 1) {
             configureVideo();
         }
 
-        playVideo();
+        if (configured && !seekingToStart) {
+            playVideo();
+        }
     });
 })();
 
@@ -1094,10 +1146,20 @@ if (contactForm) {
 
         if (!contactForm.reportValidity()) return;
 
-        const name = contactForm.elements.name.value.trim();
-        const phone = contactForm.elements.phone.value.trim();
-        const vehicle = contactForm.elements.vehicle.value;
-        const message = contactForm.elements.message.value.trim();
+        const nameField = contactForm.elements.namedItem('name');
+        const phoneField = contactForm.elements.namedItem('phone');
+        const vehicleField = contactForm.elements.namedItem('vehicle');
+        const messageField = contactForm.elements.namedItem('message');
+
+        if (!nameField || !phoneField || !vehicleField || !messageField) {
+            console.error('Verifique os campos do formulário de contato no HTML.');
+            return;
+        }
+
+        const name = nameField.value.trim();
+        const phone = phoneField.value.trim();
+        const vehicle = vehicleField.value;
+        const message = messageField.value.trim();
 
         const whatsappMessage = [
             'Olá! Vim pelo site Yuri Gomes.',
