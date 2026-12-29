@@ -1,6 +1,7 @@
-// =====================================================
-// INTRODUÇÃO
-// =====================================================
+
+ // =====================================================
+ // INTRODUÇÃO
+ // =====================================================
 
 const intro = document.getElementById('intro');
 const introVideo = document.getElementById('intro-video');
@@ -244,6 +245,7 @@ document.querySelectorAll('.cars-menu-gallery').forEach((gallery) => {
 
 // =====================================================
 // DADOS DOS VEÍCULOS
+// CAMINHOS ATUALIZADOS PARA OS ARQUIVOS NA RAIZ
 // =====================================================
 
 const vehicles = {
@@ -263,15 +265,15 @@ const vehicles = {
             ['Ano', '2022']
         ],
         images: [
-            './Imagem/Ferrari F8 Tributo carro.png',
-            './Imagem/Ferrari F8 Tributo farol.png',
-            './Imagem/Ferrari F8 Tributo painel 2.png',
-            './Imagem/Ferrari F8 Tributo painel.jpg',
-            './Imagem/Ferrari F8 Tributo painel.png',
-            './Imagem/Ferrari F8 Tributo pneu.png',
-            './Imagem/Ferrari F8 Tributo porta.png'
+            './Ferrari%20F8%20Tributo%20carro.png',
+            './Ferrari%20F8%20Tributo%20farol.png',
+            './Ferrari%20F8%20Tributo%20painel%202.png',
+            './Ferrari%20F8%20Tributo%20painel.jpg',
+            './Ferrari%20F8%20Tributo%20painel.png',
+            './Ferrari%20F8%20Tributo%20pneu.png',
+            './Ferrari%20F8%20Tributo%20porta.png'
         ],
-        video: './Imagem/video_melhorado_720p.mp4',
+        video: './video_melhorado_720p.mp4',
         videoTitle: 'F8 TRIBUTO — A PERFORMANCE QUE TRANSFORMA CADA TRAJETO EM UMA EXPERIÊNCIA EXTRAORDINÁRIA.'
     },
 
@@ -291,14 +293,14 @@ const vehicles = {
             ['Ano', '2024']
         ],
         images: [
-            './Imagem/Ferrari 296 GTB Carro.jpg',
-            './Imagem/Ferrari 296 GTB frente.jpg',
-            './Imagem/Ferrari 296 GTB lateral.jpg',
-            './Imagem/Ferrari 296 GTB painel.jpg',
-            './Imagem/Ferrari 296 GTB traseira.jpg',
-            './Imagem/Ferrari 296 GTB volante.jpg'
+            './Ferrari%20296%20GTB%20Carro.jpg',
+            './Ferrari%20296%20GTB%20frente.jpg',
+            './Ferrari%20296%20GTB%20lateral.jpg',
+            './Ferrari%20296%20GTB%20painel.jpg',
+            './Ferrari%20296%20GTB%20traseira.jpg',
+            './Ferrari%20296%20GTB%20volante.jpg'
         ],
-        video: './Imagem/videoplayback%20(1).mp4',
+        video: './videoplayback%20(1).mp4',
         videoTitle: 'ENGENHARIA DE PRECISÃO. DESEMPENHO QUE REDEFINE OS LIMITES.'
     },
 
@@ -319,14 +321,14 @@ const vehicles = {
             ['Ano', '2024']
         ],
         images: [
-            './Imagem/Ferrari Roma Spider carro fora.png',
-            './Imagem/Ferrari Roma Spider frente.png',
-            './Imagem/Ferrari Roma Spider painel 3.png',
-            './Imagem/Ferrari Roma Spider painel 4.png',
-            './Imagem/Ferrari Roma Spider roda.png',
-            './Imagem/Ferrari Roma Spider teto solar.png'
+            './Ferrari%20Roma%20Spider%20carro%20fora.png',
+            './Ferrari%20Roma%20Spider%20frente.png',
+            './Ferrari%20Roma%20Spider%20painel%203.png',
+            './Ferrari%20Roma%20Spider%20painel%204.png',
+            './Ferrari%20Roma%20Spider%20roda.png',
+            './Ferrari%20Roma%20Spider%20teto%20solar.png'
         ],
-        video: './Imagem/videoplayback%20(2).mp4',
+        video: './videoplayback%20(2).mp4',
         videoTitle: 'FERRARI ROMA SPIDER — A ELEGÂNCIA ITALIANA EM SUA FORMA MAIS PURA.'
     }
 };
